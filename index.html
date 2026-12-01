@@ -8,240 +8,20 @@
 <meta property="og:title" content="Handmade by annachristin">
 <meta property="og:description" content="Virkat och stickat för hand. Beställ via mejl eller Instagram.">
 <meta property="og:image" content="img/banner.jpg">
-<style>
-  :root {
-    --bg: #f7f2eb;
-    --card: #fffdf9;
-    --ink: #3b332e;
-    --muted: #7a6e66;
-    --rose: #b4857f;
-    --rose-dark: #94655f;
-    --sage: #7c8a6c;
-    --line: #e6dcd0;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 17px;
-    line-height: 1.6;
-  }
-  a { color: inherit; }
-
-  .banner {
-    height: 34vh;
-    min-height: 180px;
-    max-height: 340px;
-    background: url("img/banner.jpg") center / cover no-repeat;
-  }
-
-  header {
-    text-align: center;
-    padding: 2.25rem 1.25rem 1.5rem;
-    max-width: 40rem;
-    margin: 0 auto;
-  }
-  .kicker {
-    font-size: .8rem;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--sage);
-    margin: 0 0 .5rem;
-  }
-  h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 8vw, 3.2rem);
-    line-height: 1.1;
-    margin: 0 0 .75rem;
-  }
-  h1 em { color: var(--rose-dark); }
-  .lead { color: var(--muted); margin: 0 auto 1.5rem; max-width: 30rem; }
-
-  .buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .75rem;
-    justify-content: center;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    padding: .85rem 1.4rem;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1rem;
-    border: 1.5px solid var(--rose-dark);
-    min-width: 11rem;
-    justify-content: center;
-  }
-  .btn svg { width: 1.2em; height: 1.2em; }
-  .btn-primary { background: var(--rose-dark); color: #fff; }
-  .btn-secondary { background: transparent; color: var(--rose-dark); }
-  .btn:focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
-
-  main { max-width: 64rem; margin: 0 auto; padding: 0 1rem 3rem; }
-
-  h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 1.7rem;
-    text-align: center;
-    margin: 2.5rem 0 1.25rem;
-  }
-  h2::after {
-    content: "";
-    display: block;
-    width: 2.5rem;
-    height: 2px;
-    background: var(--rose);
-    margin: .6rem auto 0;
-  }
-
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: .75rem;
-  }
-  @media (min-width: 760px) {
-    .gallery { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-  }
-  figure {
-    margin: 0;
-    background: var(--card);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 1px 2px rgba(59,51,46,.06), 0 4px 14px rgba(59,51,46,.06);
-  }
-  figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-  }
-  figcaption {
-    padding: .55rem .75rem .7rem;
-    font-size: .9rem;
-    color: var(--muted);
-  }
-
-  .order {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 1.75rem 1.25rem 2rem;
-    text-align: center;
-    max-width: 36rem;
-    margin: 3rem auto 0;
-  }
-  .order h2 { margin-top: 0; }
-  .order p { margin: 0 0 1.25rem; }
-  .email { display: block; margin-top: 1.1rem; color: var(--muted); font-size: .95rem; }
-
-  /* ---------- Bildvisare (lightbox) ---------- */
-  .gallery img { cursor: zoom-in; transition: transform .25s ease; }
-  .gallery img:focus-visible { outline: 3px solid var(--sage); outline-offset: -3px; }
-  @media (hover: hover) { .gallery figure:hover img { transform: scale(1.03); } }
-
-  .lb {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: none;
-  }
-  .lb.open { display: block; }
-  .lb-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(40, 33, 29, .88);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    opacity: 0;
-  }
-  .lb-stage {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 4rem 1rem 3.5rem;
-  }
-  .lb-img {
-    display: block;
-    max-width: min(92vw, 900px);
-    max-height: calc(100vh - 9rem);
-    max-height: calc(100dvh - 9rem);
-    width: auto;
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.35);
-    transform-origin: top left;
-    user-select: none;
-    -webkit-user-drag: none;
-    touch-action: pan-y;
-  }
-  .lb-caption {
-    color: #f3ebe2;
-    margin-top: .9rem;
-    font-size: .95rem;
-    text-align: center;
-    opacity: 0;
-    transition: opacity .25s ease;
-  }
-  .lb-caption span { color: rgba(243,235,226,.6); margin-left: .5rem; font-size: .85rem; }
-  .lb.ready .lb-caption, .lb.ready .lb-btn { opacity: 1; }
-
-  .lb-btn {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    border: 0;
-    background: rgba(255,253,249,.92);
-    color: var(--ink);
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity .25s ease, transform .15s ease, background .15s ease;
-    box-shadow: 0 4px 16px rgba(0,0,0,.25);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .lb-btn:hover { background: #fff; transform: scale(1.06); }
-  .lb-btn:active { transform: scale(.95); }
-  .lb-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
-  .lb-btn svg { width: 1.35rem; height: 1.35rem; }
-  .lb-close { top: 1rem; right: 1rem; }
-  .lb-prev, .lb-next { top: 50%; margin-top: -1.5rem; }
-  .lb-prev { left: 1rem; }
-  .lb-next { right: 1rem; }
-  @media (max-width: 600px) {
-    .lb-prev, .lb-next { top: auto; bottom: 1rem; margin-top: 0; }
-    .lb-prev { left: calc(50% - 4rem); }
-    .lb-next { right: calc(50% - 4rem); }
-    .lb-stage { padding-bottom: 5rem; }
-    .lb-img { max-height: calc(100vh - 11rem); max-height: calc(100dvh - 11rem); }
-  }
-  body.lb-lock { overflow: hidden; }
-
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: .85rem;
-    padding: 0 1rem 2.5rem;
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<nav class="nav" aria-label="Huvudmeny">
+  <div class="nav-inner">
+    <a class="nav-brand" href="./">Handmade by <em>annachristin</em></a>
+    <ul class="nav-links">
+      <li><a href="./" aria-current="page">Hem</a></li>
+      <li><a href="om-mig.html">Om mig</a></li>
+      <li><a href="./#bestall">Beställ</a></li>
+    </ul>
+  </div>
+</nav>
 
 <div class="banner" role="img" aria-label="Närbild på ett stickat mönster i brunt och vitt"></div>
 
@@ -262,8 +42,9 @@
 </header>
 
 <main>
-  <h2>Ett urval</h2>
-  <div class="gallery">
+  <section id="galleri">
+    <h2>Ett urval</h2>
+    <div class="gallery">
     <figure><img src="img/01-trojaskogsgron.jpg" alt="Gråbrun stickad tröja med grön bladranka och hästar i oket" loading="lazy" width="900" height="1200"><figcaption>Hästtröja med bladranka</figcaption></figure>
     <figure><img src="img/02-trojarosa.jpg" alt="Ljusrosa stickad tröja med mönstrat ok" loading="lazy" width="900" height="1200"><figcaption>Rosa tröja med mönsterok</figcaption></figure>
     <figure><img src="img/03-kofta.jpg" alt="Gammalrosa kofta med puffärm" loading="lazy" width="900" height="1200"><figcaption>Days to Remember cardigan</figcaption></figure>
@@ -273,9 +54,12 @@
     <figure><img src="img/07-snuttefilt-enhorning.jpg" alt="Virkad snuttefilt med enhörningshuvud i rosa" loading="lazy" width="900" height="1200"><figcaption>Snutte-enhörning</figcaption></figure>
     <figure><img src="img/08-snuttefilt-bjorn.jpg" alt="Virkad snuttefilt med ljusblått björnhuvud" loading="lazy" width="900" height="1200"><figcaption>Snuttebjörn</figcaption></figure>
     <figure><img src="img/09-docka.jpg" alt="Virkad docka med svarta flätor, svart klänning och rosa mössa" loading="lazy" width="900" height="1200"><figcaption>Virkad kompis</figcaption></figure>
+    <figure><img src="img/10-monstertrojor-gra.jpg" alt="Två grå och vita stickade tröjor med mönstrat ok, en stor och en liten" loading="lazy" width="900" height="1200"><figcaption>Mönstertröjor i grått, stor och liten</figcaption></figure>
   </div>
+    <nav class="pager" aria-label="Bläddra bland bilderna"></nav>
+  </section>
 
-  <section class="order">
+  <section class="order" id="bestall">
     <h2>Beställ</h2>
     <p>Jag tar emot beställningar via mejl eller Instagram. Skriv vad du är intresserad av, så hör jag av mig!</p>
     <div class="buttons">
@@ -307,174 +91,7 @@
   </button>
 </div>
 
-<script>
-(function () {
-  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.gallery img'));
-  var lb = document.getElementById('lb');
-  var backdrop = lb.querySelector('.lb-backdrop');
-  var stage = lb.querySelector('.lb-stage');
-  var big = lb.querySelector('.lb-img');
-  var caption = lb.querySelector('.lb-caption');
-  var btnClose = lb.querySelector('.lb-close');
-  var btnPrev = lb.querySelector('.lb-prev');
-  var btnNext = lb.querySelector('.lb-next');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var EASE = 'cubic-bezier(.2,.8,.2,1)';
-  var current = -1, busy = false, lastFocus = null;
-
-  function captionFor(i) {
-    var fc = thumbs[i].closest('figure').querySelector('figcaption');
-    return fc ? fc.textContent : '';
-  }
-
-  function show(i) {
-    current = (i + thumbs.length) % thumbs.length;
-    big.src = thumbs[current].currentSrc || thumbs[current].src;
-    big.alt = thumbs[current].alt;
-    caption.innerHTML = '';
-    caption.appendChild(document.createTextNode(captionFor(current)));
-    var n = document.createElement('span');
-    n.textContent = (current + 1) + ' / ' + thumbs.length;
-    caption.appendChild(n);
-  }
-
-  function ready(img) {
-    return img.decode ? img.decode().catch(function () {}) : Promise.resolve();
-  }
-
-  // Animerar storbilden från/till miniatyrens position (FLIP).
-  function flip(from, to, reverse) {
-    var dx = from.left - to.left, dy = from.top - to.top;
-    var sx = from.width / to.width, sy = from.height / to.height;
-    var start = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
-    var frames = [{ transform: start, borderRadius: '14px' }, { transform: 'none', borderRadius: '12px' }];
-    if (reverse) frames.reverse();
-    return big.animate(frames, { duration: reduce ? 1 : 420, easing: EASE, fill: 'both' }).finished;
-  }
-
-  function fade(el, a, b, ms) {
-    return el.animate([{ opacity: a }, { opacity: b }], { duration: reduce ? 1 : ms, easing: 'ease', fill: 'both' }).finished;
-  }
-
-  function open(i) {
-    if (busy) return;
-    busy = true;
-    lastFocus = document.activeElement;
-    show(i);
-    lb.hidden = false;
-    lb.classList.add('open');
-    document.body.classList.add('lb-lock');
-    big.style.visibility = 'hidden';
-    ready(big).then(function () {
-      var to = big.getBoundingClientRect();
-      var from = thumbs[current].getBoundingClientRect();
-      big.style.visibility = '';
-      thumbs[current].style.visibility = 'hidden';
-      fade(backdrop, 0, 1, 350);
-      return flip(from, to, false);
-    }).then(function () {
-      thumbs[current].style.visibility = '';
-      lb.classList.add('ready');
-      btnClose.focus({ preventScroll: true });
-      busy = false;
-    });
-  }
-
-  function close() {
-    if (busy || current < 0) return;
-    busy = true;
-    lb.classList.remove('ready');
-    var thumb = thumbs[current];
-    var from = thumb.getBoundingClientRect();
-    var to = big.getBoundingClientRect();
-    var visible = from.bottom > 0 && from.top < window.innerHeight;
-    thumb.style.visibility = 'hidden';
-    var anim = visible
-      ? flip(from, to, true)
-      : big.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.92)' }],
-          { duration: reduce ? 1 : 250, easing: 'ease', fill: 'both' }).finished;
-    Promise.all([anim, fade(backdrop, 1, 0, 320)]).then(function () {
-      thumb.style.visibility = '';
-      lb.classList.remove('open');
-      lb.hidden = true;
-      document.body.classList.remove('lb-lock');
-      big.getAnimations().forEach(function (a) { a.cancel(); });
-      backdrop.getAnimations().forEach(function (a) { a.cancel(); });
-      backdrop.style.opacity = '';
-      current = -1;
-      busy = false;
-      if (lastFocus) lastFocus.focus({ preventScroll: true });
-    });
-  }
-
-  function go(dir) {
-    if (busy || current < 0) return;
-    busy = true;
-    var dist = 60 * dir;
-    big.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-dist) + 'px)' }],
-      { duration: reduce ? 1 : 180, easing: 'ease-in', fill: 'both' }).finished
-      .then(function () {
-        big.getAnimations().forEach(function (a) { a.cancel(); });
-        big.style.opacity = '0';
-        show(current + dir);
-        return ready(big);
-      })
-      .then(function () {
-        big.style.opacity = '';
-        return big.animate([{ opacity: 0, transform: 'translateX(' + dist + 'px)' }, { opacity: 1, transform: 'none' }],
-          { duration: reduce ? 1 : 260, easing: EASE, fill: 'both' }).finished;
-      })
-      .then(function () {
-        big.getAnimations().forEach(function (a) { a.cancel(); });
-        busy = false;
-      });
-  }
-
-  thumbs.forEach(function (img, i) {
-    img.setAttribute('tabindex', '0');
-    img.setAttribute('role', 'button');
-    img.setAttribute('aria-label', 'Visa större: ' + img.alt);
-    img.addEventListener('click', function () { open(i); });
-    img.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
-    });
-  });
-
-  btnClose.addEventListener('click', close);
-  btnPrev.addEventListener('click', function () { go(-1); });
-  btnNext.addEventListener('click', function () { go(1); });
-
-  // Klick utanför bilden stänger
-  stage.addEventListener('click', function (e) { if (e.target === stage || e.target === caption) close(); });
-  backdrop.addEventListener('click', close);
-
-  document.addEventListener('keydown', function (e) {
-    if (current < 0) return;
-    if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowLeft') go(-1);
-    else if (e.key === 'ArrowRight') go(1);
-    else if (e.key === 'Tab') {
-      // Håll fokus inne i bildvisaren
-      var f = [btnClose, btnPrev, btnNext];
-      var idx = f.indexOf(document.activeElement);
-      e.preventDefault();
-      f[(idx + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
-    }
-  });
-
-  // Svep i mobilen
-  var sx = null, sy = null;
-  stage.addEventListener('touchstart', function (e) {
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-  }, { passive: true });
-  stage.addEventListener('touchend', function (e) {
-    if (sx === null) return;
-    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    sx = sy = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
-  }, { passive: true });
-})();
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
