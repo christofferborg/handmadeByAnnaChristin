@@ -20,7 +20,7 @@
 
   function show(i) {
     current = (i + thumbs.length) % thumbs.length;
-    big.src = thumbs[current].currentSrc || thumbs[current].src;
+    big.src = thumbs[current].getAttribute('data-full') || thumbs[current].currentSrc || thumbs[current].src;
     big.alt = thumbs[current].alt;
     caption.innerHTML = '';
     caption.appendChild(document.createTextNode(captionFor(current)));
@@ -34,11 +34,26 @@
   }
 
   // Animerar storbilden från/till miniatyrens position (FLIP).
+  function sameShape(a, b) {
+    return Math.abs(a.width / a.height - b.width / b.height) < 0.03;
+  }
+
   function flip(from, to, reverse) {
-    var dx = from.left - to.left, dy = from.top - to.top;
-    var sx = from.width / to.width, sy = from.height / to.height;
-    var start = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
-    var frames = [{ transform: start, borderRadius: '14px' }, { transform: 'none', borderRadius: '12px' }];
+    var frames;
+    if (sameShape(from, to)) {
+      var dx = from.left - to.left, dy = from.top - to.top;
+      var sx = from.width / to.width, sy = from.height / to.height;
+      frames = [{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', borderRadius: '14px' },
+                { transform: 'none', borderRadius: '12px' }];
+    } else {
+      // Annan form än miniatyren (obeskuren storbild): skala jämnt från miniatyrens mitt och tona in
+      var s = Math.max(from.width / to.width, from.height / to.height);
+      // transform-origin är övre vänstra hörnet: kompensera så att mitten hamnar rätt
+      var tx = (from.left + from.width / 2) - to.left - (to.width * s) / 2;
+      var ty = (from.top + from.height / 2) - to.top - (to.height * s) / 2;
+      frames = [{ transform: 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')', opacity: 0 },
+                { transform: 'none', opacity: 1 }];
+    }
     if (reverse) frames.reverse();
     return big.animate(frames, { duration: reduce ? 1 : 420, easing: EASE, fill: 'both' }).finished;
   }
@@ -60,7 +75,7 @@
       var to = big.getBoundingClientRect();
       var from = thumbs[current].getBoundingClientRect();
       big.style.visibility = '';
-      thumbs[current].style.visibility = 'hidden';
+      if (sameShape(from, to)) thumbs[current].style.visibility = 'hidden';
       fade(backdrop, 0, 1, 350);
       return flip(from, to, false);
     }).then(function () {
@@ -80,7 +95,7 @@
     var from = thumb.getBoundingClientRect();
     var to = big.getBoundingClientRect();
     var visible = from.bottom > 0 && from.top < window.innerHeight;
-    thumb.style.visibility = 'hidden';
+    if (sameShape(from, to)) thumb.style.visibility = 'hidden';
     var anim = visible
       ? flip(from, to, true)
       : big.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.92)' }],
