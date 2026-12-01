@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handmade by Anna-Christin – virkat och stickat för hand</title>
+<meta name="description" content="Handgjorda tröjor, koftor, snuttefiltar och dockor – virkat och stickat av Anna-Christin. Beställ via mejl eller Instagram.">
+<meta property="og:title" content="Handmade by Anna-Christin">
+<meta property="og:description" content="Virkat och stickat för hand. Beställ via mejl eller Instagram.">
+<meta property="og:image" content="img/banner.jpg">
+<style>
+  :root {
+    --bg: #f7f2eb;
+    --card: #fffdf9;
+    --ink: #3b332e;
+    --muted: #7a6e66;
+    --rose: #b4857f;
+    --rose-dark: #94655f;
+    --sage: #7c8a6c;
+    --line: #e6dcd0;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+
+  .banner {
+    height: 34vh;
+    min-height: 180px;
+    max-height: 340px;
+    background: url("img/banner.jpg") center / cover no-repeat;
+  }
+
+  header {
+    text-align: center;
+    padding: 2.25rem 1.25rem 1.5rem;
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+  .kicker {
+    font-size: .8rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin: 0 0 .5rem;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 8vw, 3.2rem);
+    line-height: 1.1;
+    margin: 0 0 .75rem;
+  }
+  h1 em { color: var(--rose-dark); }
+  .lead { color: var(--muted); margin: 0 auto 1.5rem; max-width: 30rem; }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    justify-content: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .85rem 1.4rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 1.5px solid var(--rose-dark);
+    min-width: 11rem;
+    justify-content: center;
+  }
+  .btn svg { width: 1.2em; height: 1.2em; }
+  .btn-primary { background: var(--rose-dark); color: #fff; }
+  .btn-secondary { background: transparent; color: var(--rose-dark); }
+  .btn:focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
+
+  main { max-width: 64rem; margin: 0 auto; padding: 0 1rem 3rem; }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.7rem;
+    text-align: center;
+    margin: 2.5rem 0 1.25rem;
+  }
+  h2::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--rose);
+    margin: .6rem auto 0;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .75rem;
+  }
+  @media (min-width: 760px) {
+    .gallery { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  }
+  figure {
+    margin: 0;
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(59,51,46,.06), 0 4px 14px rgba(59,51,46,.06);
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+  figcaption {
+    padding: .55rem .75rem .7rem;
+    font-size: .9rem;
+    color: var(--muted);
+  }
+
+  .order {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.75rem 1.25rem 2rem;
+    text-align: center;
+    max-width: 36rem;
+    margin: 3rem auto 0;
+  }
+  .order h2 { margin-top: 0; }
+  .order p { margin: 0 0 1.25rem; }
+  .email { display: block; margin-top: 1.1rem; color: var(--muted); font-size: .95rem; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    padding: 0 1rem 2.5rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="banner" role="img" aria-label="Närbild på ett stickat mönster i brunt och vitt"></div>
+
+<header>
+  <p class="kicker">Virkat &amp; stickat för hand</p>
+  <h1>Handmade by<br><em>Anna-Christin</em></h1>
+  <p class="lead">Mjuka tröjor, koftor, snuttefiltar och dockor – gjorda med omsorg, en maska i taget.</p>
+  <div class="buttons">
+    <a class="btn btn-primary" href="https://www.instagram.com/handmade_by_annachristin/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+    <a class="btn btn-secondary" href="mailto:christinmattsson@hotmail.com?subject=Best%C3%A4llning">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      Mejla mig
+    </a>
+  </div>
+</header>
+
+<main>
+  <h2>Ett urval</h2>
+  <div class="gallery">
+    <figure><img src="img/01-trojaskogsgron.jpg" alt="Gråbrun stickad tröja med grön bladranka och hästar i oket" loading="lazy" width="900" height="1200"><figcaption>Tröja med bladranka</figcaption></figure>
+    <figure><img src="img/02-trojarosa.jpg" alt="Ljusrosa stickad tröja med mönstrat ok" loading="lazy" width="900" height="1200"><figcaption>Rosa tröja med mönsterok</figcaption></figure>
+    <figure><img src="img/03-kofta.jpg" alt="Gammalrosa kofta med puffärm" loading="lazy" width="900" height="1200"><figcaption>Kofta med puffärm</figcaption></figure>
+    <figure><img src="img/04-kanintrojarosa.jpg" alt="Rosa barntröja med vita kaniner i oket" loading="lazy" width="900" height="1200"><figcaption>Kanintröja, rosa</figcaption></figure>
+    <figure><img src="img/05-kanintrojabla.jpg" alt="Gråblå barntröja med gula kaniner i oket" loading="lazy" width="900" height="1200"><figcaption>Kanintröja, blå</figcaption></figure>
+    <figure><img src="img/06-trojabrun.jpg" alt="Brun tröja med vitt mönstrat ok" loading="lazy" width="900" height="1200"><figcaption>Brun mönstertröja</figcaption></figure>
+    <figure><img src="img/07-snuttefilt-enhorning.jpg" alt="Virkad snuttefilt med enhörningshuvud i rosa" loading="lazy" width="900" height="1200"><figcaption>Snuttefilt, enhörning</figcaption></figure>
+    <figure><img src="img/08-snuttefilt-bjorn.jpg" alt="Virkad snuttefilt med ljusblått björnhuvud" loading="lazy" width="900" height="1200"><figcaption>Snuttefilt, björn</figcaption></figure>
+    <figure><img src="img/09-docka.jpg" alt="Virkad docka med svarta flätor, svart klänning och rosa mössa" loading="lazy" width="900" height="1200"><figcaption>Virkad docka</figcaption></figure>
+  </div>
+
+  <section class="order">
+    <h2>Beställ</h2>
+    <p>Jag tar emot beställningar via mejl eller Instagram. Skriv vad du är intresserad av, så hör jag av mig!</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="mailto:christinmattsson@hotmail.com?subject=Best%C3%A4llning">Skicka mejl</a>
+      <a class="btn btn-secondary" href="https://www.instagram.com/handmade_by_annachristin/">Skriv på Instagram</a>
+    </div>
+    <a class="email" href="mailto:christinmattsson@hotmail.com">christinmattsson@hotmail.com</a>
+  </section>
+</main>
+
+<footer>
+  © Handmade by Anna-Christin
+</footer>
+
+</body>
+</html>
