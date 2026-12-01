@@ -329,7 +329,7 @@ section[id] { scroll-margin-top: 5.5rem; }
   box-shadow: 0 2px 4px rgba(59,51,46,.06), 0 10px 30px rgba(59,51,46,.1);
 }
 .about-photo img { display: block; width: 100%; height: auto; }
-.about h1 { text-align: center; margin-bottom: 1.5rem; }
+.about h1 { text-align: center; margin-bottom: 1.5rem; color: var(--rose-dark); }
 .about p { margin: 0 0 1.1rem; font-size: 1.05rem; }
 .about p.intro {
   font-family: var(--serif);
